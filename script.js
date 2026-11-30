@@ -14,7 +14,12 @@ let visibleItems = items;
 let currentIndex = 0;
 let lastFocused = null;
 
-items.forEach(item => item.querySelector('img').addEventListener('error', event => event.currentTarget.classList.add('broken')));
+items.forEach(item => {
+  const image = item.querySelector('img');
+  const showFallback = () => image.classList.add('broken');
+  image.addEventListener('error', showFallback);
+  if (image.complete && image.naturalWidth === 0) showFallback();
+});
 
 filterButtons.forEach(button => button.addEventListener('click', () => {
   filterButtons.forEach(option => {

@@ -28,5 +28,5 @@ Images are loaded from Unsplash image URLs. Replace these URLs with your own lic
 
 ## Screenshot
 
-No screenshot is included in this repository yet.
+![Image gallery desktop preview](screenshot.jpg)
 
